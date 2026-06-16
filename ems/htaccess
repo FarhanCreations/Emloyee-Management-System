@@ -1,0 +1,17 @@
+# ── Directory Settings ────────────────────────────────────────────────────
+Options -Indexes
+Options -MultiViews
+
+# Set default page so /admin/ loads dashboard.php instead of showing Forbidden
+DirectoryIndex index.php dashboard.php
+
+# ── Protect SQL dump only (NOT config.php — PHP includes it server-side) ──
+<Files "*.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# ── PHP Settings ──────────────────────────────────────────────────────────
+php_flag display_errors Off
+php_value upload_max_filesize 10M
+php_value post_max_size 12M
